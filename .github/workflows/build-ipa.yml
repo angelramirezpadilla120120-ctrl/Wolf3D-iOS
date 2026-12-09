@@ -9,6 +9,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Arreglar controles tactiles invertidos
+        working-directory: wolf3d/code/iphone
+        run: |
+          perl -pi -e 's/\[\[UIDevice currentDevice\] orientation\] == UIDeviceOrientationLandscapeLeft/deviceOrientation == ORIENTATION_LANDSCAPE_RIGHT/' EAGLView.m
+          grep -n "deviceOrientation == ORIENTATION_LANDSCAPE_RIGHT" EAGLView.m
+
       - name: Compilar target wolf3d
         working-directory: wolf3d/code/iphone
         run: |
